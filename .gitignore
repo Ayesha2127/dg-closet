@@ -9,7 +9,7 @@ build/
 next-env.d.ts
 .DS_Store
 
-data/
+/data/
 
 # Local deployment, logs and backup artefacts
 .vercel/
