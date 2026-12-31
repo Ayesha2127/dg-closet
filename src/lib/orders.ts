@@ -1,4 +1,3 @@
-import fs from "fs/promises";
 import path from "path";
 import crypto from "crypto";
 import { getCatalog } from "@/lib/catalog";
@@ -8,6 +7,7 @@ import { readStoreConfig } from "@/lib/server/store-config";
 import { readJson, updateJson, updateJsonDocuments } from "@/lib/server/store";
 import { rateLimit } from "@/lib/server/rate-limit";
 import { sniffImageType, sniffImageUpload } from "@/lib/server/file-signature";
+import { savePrivatePaymentProof } from "@/lib/server/proof-storage";
 import {
   createOrderRequestFingerprint,
   IdempotencyConflictError,
@@ -23,9 +23,9 @@ import type { OrderPendingEvent } from "@/lib/server/event-types";
 
 /**
  * Order persistence — orders go through the storage layer (Postgres when
- * DATABASE_URL is set, otherwise ./data/orders.json). Payment proofs are
- * binary files and always live in ./data/payment-proofs/ (git-ignored,
- * never publicly served).
+ * DATABASE_URL is set, otherwise ./data/orders.json). New payment proofs use
+ * private Supabase Storage when configured, with local private storage as a
+ * development/legacy fallback. Proofs are never stored in the public directory.
  */
 
 export type OrderStatus =
@@ -82,6 +82,7 @@ export type OrderRecord = {
   payment: {
     method: string;
     proofFile: string;
+    proofStorage?: "supabase" | "local";
     status: "pending" | "verified" | "rejected";
   };
   status: OrderStatus;
@@ -343,14 +344,11 @@ export async function createOrder(input: OrderInput): Promise<{
       const total = subtotal + deliveryCharge;
       const orderNumber = await uniqueOrderNumber(orders);
 
-      await fs.mkdir(PROOFS_DIR, { recursive: true });
       const bytes = Buffer.from(await input.proof.arrayBuffer());
       const sniffed = sniffImageType(bytes) ?? input.proof.type;
       const ext = ALLOWED_PROOF_TYPES[sniffed] ?? ".jpg";
       const proofName = `${orderNumber}-${Date.now()}${ext}`;
-      const proofPath = safeProofPath(proofName);
-      if (!proofPath) throw new Error("Unsafe payment-proof filename.");
-      await fs.writeFile(proofPath, bytes);
+      const proofStorage = await savePrivatePaymentProof(proofName, bytes, sniffed);
 
       const now = new Date().toISOString();
       const order: OrderRecord = {
@@ -373,6 +371,7 @@ export async function createOrder(input: OrderInput): Promise<{
         payment: {
           method: input.paymentMethod,
           proofFile: proofName,
+          proofStorage,
           status: "pending",
         },
         status: "payment_pending_verification",

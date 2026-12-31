@@ -23,14 +23,14 @@ export default function Preloader() {
       sessionStorage.setItem(SEEN_KEY, "1");
       document.body.style.overflow = "";
       setPhase("fading");
-      window.setTimeout(() => setPhase("idle"), 400);
+      window.setTimeout(() => setPhase("idle"), 500);
     };
 
-    const onWindowLoad = () => window.setTimeout(finish, 150);
+    const onWindowLoad = () => window.setTimeout(finish, 250);
     window.addEventListener("load", onWindowLoad, { once: true });
 
-    const primary = window.setTimeout(finish, 600);
-    const safety = window.setTimeout(finish, 2000);
+    const primary = window.setTimeout(finish, 900);
+    const safety = window.setTimeout(finish, 2200);
 
     return () => {
       window.removeEventListener("load", onWindowLoad);

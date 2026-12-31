@@ -9,7 +9,7 @@ import { Pool } from "pg";
  * lives in one `store_documents` table (key → JSONB). One-time migration:
  * on first use with an empty table, existing ./data/*.json files are
  * imported so nothing is lost when the database is switched on.
- * Binary files (payment proofs, uploaded media) stay on disk.
+ * Product media uses configured Supabase Storage or local fallback. Payment proofs use private Supabase Storage when configured, with local private storage as a development/legacy fallback.
  *
  * The pool lives on globalThis so hot-reloads and separately compiled
  * route modules share ONE connection pool (Supabase's pooler caps

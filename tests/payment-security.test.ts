@@ -136,7 +136,7 @@ describe("central payment decision security", () => {
       note: "Amount matched",
     });
     expect(result.changed).toBe(true);
-    expect(result.order.status).toBe("payment_verified");
+    expect(result.order.status).toBe("confirmed");
     expect(result.order.payment.status).toBe("verified");
     expect(result.order.internalNotes?.at(-1)).toMatchObject({
       by: verifier.email,
@@ -174,7 +174,7 @@ describe("central payment decision security", () => {
       actor: verifier,
     });
     expect(result.changed).toBe(true);
-    expect(result.order.status).toBe("payment_verified");
+    expect(result.order.status).toBe("confirmed");
     expect(result.order.payment.status).toBe("verified");
   });
 
@@ -242,6 +242,6 @@ describe("central payment decision security", () => {
     ]);
     expect(results.filter((r) => r.changed)).toHaveLength(1);
     expect(results.filter((r) => !r.changed)).toHaveLength(1);
-    expect(results[0].order.statusHistory).toHaveLength(2);
+    expect(results[0].order.statusHistory).toHaveLength(3);
   });
 });

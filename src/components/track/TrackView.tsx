@@ -18,9 +18,9 @@ type TrackedOrder = {
 };
 
 const statusLabels: Record<string, string> = {
-  payment_pending_verification: "Payment pending verification",
-  payment_rejected: "Payment rejected — action required",
-  payment_verified: "Payment verified",
+  payment_pending_verification: "Order received",
+  payment_rejected: "Payment needs attention",
+  payment_verified: "Order confirmed",
   confirmed: "Order confirmed",
   dispatched: "Dispatched",
   delivered: "Delivered",

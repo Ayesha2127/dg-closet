@@ -74,7 +74,7 @@ Private administrative settings remain protected by `settings.manage`.
 - Forwarded IP headers are trusted only with explicit proxy configuration.
 - Product-media uploads use signature/size validation and safe generated names.
 - Bucket-level MIME and 50 MB restrictions match application limits.
-- Payment proofs remain private and outside the public directory.
+- Payment proofs use private Supabase Storage when configured, with local private storage as a development/legacy fallback. Product media uses configured Supabase Storage or local fallback.
 - CSP starts in Report-Only mode.
 - Disabled `/studio` returns 404.
 - No domain purchase, DNS change, deployment or production email enablement is

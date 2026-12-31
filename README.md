@@ -32,10 +32,12 @@ The optional Sanity integration and public Studio route have been removed.
 The active JSON/database catalogue remains in use. No Sanity variables are
 required.
 
-Payment proofs are stored privately under `data/payment-proofs/`. Product
-media can use the configured Supabase Storage bucket or the local private
-fallback. Product media is public where required for the storefront; payment
-proofs are not public.
+New payment proofs are stored in the private Supabase Storage bucket
+`dg-payment-proofs` when configured. Existing local proofs under
+`data/payment-proofs/` remain readable as a legacy fallback. Product media
+can use the configured Supabase Storage bucket or the local private fallback.
+Product media is public where required for the storefront; payment proofs are
+not public.
 
 ## 3. Storefront
 

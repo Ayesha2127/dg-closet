@@ -167,12 +167,19 @@ export async function applyPaymentDecision(input: {
         }
 
         order.payment.status = "verified";
-        order.status = "payment_verified";
-        order.statusHistory.push({
-          status: "payment_verified",
-          at,
-          note: "Payment verified by authorised admin.",
-        });
+        order.status = "confirmed";
+        order.statusHistory.push(
+          {
+            status: "payment_verified",
+            at,
+            note: "Payment verified by authorised admin.",
+          },
+          {
+            status: "confirmed",
+            at,
+            note: "Order confirmed after payment verification.",
+          },
+        );
         appendDecisionNote(order, actor, at, note, "Payment verified.");
         order.pendingEvents = [
           ...(order.pendingEvents ?? []),

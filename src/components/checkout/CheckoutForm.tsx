@@ -197,8 +197,8 @@ export default function CheckoutForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="mt-10 grid gap-10 lg:grid-cols-[1fr_380px] lg:gap-14">
-      <div className="space-y-10">
+    <form onSubmit={handleSubmit} noValidate className="mt-10 grid w-full min-w-0 grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] lg:gap-14">
+      <div className="min-w-0 space-y-10">
         <section aria-labelledby="checkout-delivery">
           <h2 id="checkout-delivery" className="font-serif text-2xl text-ink">
             Delivery details
@@ -366,8 +366,7 @@ export default function CheckoutForm({
           <div className="mt-5 rounded-sm border border-mauve/60 bg-rose/50 p-4 text-sm leading-relaxed text-ink">
             <strong className="font-semibold">Online payment only.</strong>{" "}
             Cash on Delivery is not available. Transfer using the method below,
-            then upload your payment screenshot for verification by the DG
-            Closet team.
+            then upload your payment screenshot to complete your order.
           </div>
 
           {paymentConfig.isPlaceholder && (
@@ -416,7 +415,7 @@ export default function CheckoutForm({
                   {paymentMethod === method.id && (
                     <ul className="mt-3 space-y-1.5 border-t border-ink/10 pt-3">
                       {method.details.map((line) => (
-                        <li key={line} className="font-mono text-xs text-ink-soft">
+                        <li key={line} className="break-all font-mono text-xs text-ink-soft">
                           {line}
                         </li>
                       ))}
@@ -438,7 +437,7 @@ export default function CheckoutForm({
             </p>
 
             {proof ? (
-              <div className="mt-3 flex items-center gap-4 rounded-sm border border-mauve-deep/50 bg-white p-4">
+              <div className="mt-3 flex flex-wrap items-center gap-3 rounded-sm border border-mauve-deep/50 bg-white p-4">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-sm bg-ivory-deep">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -514,7 +513,7 @@ export default function CheckoutForm({
         </section>
       </div>
 
-      <aside className="h-fit rounded-sm border-2 border-mauve-deep bg-ivory-deep/60 p-6 lg:sticky lg:top-28">
+      <aside className="h-fit w-full min-w-0 rounded-sm border-2 border-mauve-deep bg-ivory-deep/60 p-4 sm:p-6 lg:sticky lg:top-28">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-ink">
           Order summary
         </p>
@@ -549,7 +548,7 @@ export default function CheckoutForm({
                   </p>
                 )}
               </div>
-              <p className="shrink-0 text-sm text-ink-soft">
+              <p className="max-w-[38%] break-words text-right text-sm text-ink-soft">
                 {formatPrice(item.price === null ? null : item.price * item.qty)}
               </p>
             </li>
@@ -617,11 +616,6 @@ export default function CheckoutForm({
             {submitError}
           </p>
         )}
-
-        <p className="mt-4 text-xs leading-relaxed text-taupe">
-          Your order is created as <em>payment pending verification</em>. It is
-          confirmed after the DG Closet team reviews your payment screenshot.
-        </p>
       </aside>
     </form>
   );

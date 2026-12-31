@@ -78,29 +78,39 @@ export function orderReceived(opts: {
 }) {
   return baseTemplate({
     title: "We have your order",
-    intro: `Hello ${opts.customerName}, thank you for your order. We have received it and your payment screenshot is awaiting verification by our team.`,
+    intro: `Hello ${opts.customerName}, thank you for your order. We have received it and your payment proof.`,
     rows: [
       { label: "Order number", value: opts.orderNumber },
       { label: "Order date", value: opts.orderDate },
       { label: "Items", value: opts.items.join("\n") },
       { label: "Order total", value: opts.total },
-      { label: "Payment status", value: "Pending verification" },
       { label: "Sent to", value: opts.email },
     ],
     cta: { label: "Track your order", href: opts.trackingUrl },
-    footerNote: "You will receive another email once your payment is verified.",
+    footerNote: "You will receive your order confirmation with full order details once your order is confirmed.",
   });
 }
 
-export function orderConfirmed(orderNumber: string, total: string, trackingUrl: string) {
+export function orderConfirmed(opts: {
+  customerName: string;
+  orderNumber: string;
+  orderDate: string;
+  items: string[];
+  total: string;
+  paymentStatus: string;
+  trackingUrl: string;
+}) {
   return baseTemplate({
     title: "Order confirmed",
-    intro: "Your payment is verified and your order is confirmed. We are preparing it for dispatch.",
+    intro: `Hello ${opts.customerName}, your order is confirmed. We are preparing it for dispatch.`,
     rows: [
-      { label: "Order number", value: orderNumber },
-      { label: "Order total", value: total },
+      { label: "Order number", value: opts.orderNumber },
+      { label: "Order date", value: opts.orderDate },
+      { label: "Items", value: opts.items.join("\n") },
+      { label: "Order total", value: opts.total },
+      { label: "Payment", value: opts.paymentStatus },
     ],
-    cta: { label: "Track your order", href: trackingUrl },
+    cta: { label: "Track your order", href: opts.trackingUrl },
     footerNote: "You will receive another email with courier and tracking details once your order is dispatched.",
   });
 }

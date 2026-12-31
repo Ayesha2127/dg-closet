@@ -17,6 +17,7 @@ export default function ProductCard({
   href,
   infoStyle = "below",
   uppercaseName = false,
+  nameCentered = false,
 }: {
   product: Product;
   priority?: boolean;
@@ -27,6 +28,7 @@ export default function ProductCard({
   /** "inside" overlays the name and price on the card (homepage style). */
   infoStyle?: "below" | "inside";
   uppercaseName?: boolean;
+  nameCentered?: boolean;
 }) {
   const cardVideoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -84,13 +86,13 @@ export default function ProductCard({
               <span className="absolute left-3 top-3 rounded-full bg-ivory/85 px-3 py-1 text-xs font-medium text-ink shadow-soft">
                 {formatPrice(product.price)}
               </span>
-              <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
+              <span className={`absolute inset-x-0 bottom-0 p-3.5 sm:p-5 ${nameCentered ? "text-center" : ""}`}>
                 {product.stock === 0 && (
                   <span className="mb-1 inline-block rounded-full bg-ink/70 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-ivory">
                     Sold out
                   </span>
                 )}
-                <h3 className={`block break-words font-serif text-lg leading-tight text-ivory transition-colors group-hover:text-rose sm:text-2xl ${uppercaseName ? "uppercase" : ""}`}>
+                <h3 className={`block break-words font-serif text-lg leading-tight text-ivory transition-colors group-hover:text-rose sm:text-2xl ${uppercaseName ? "uppercase" : ""} ${nameCentered ? "text-center" : ""}`}>
                   {product.name}
                 </h3>
               </span>

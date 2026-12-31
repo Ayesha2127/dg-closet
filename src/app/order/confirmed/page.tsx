@@ -19,9 +19,9 @@ type LastOrder = {
 };
 
 const statusLabels: Record<string, string> = {
-  payment_pending_verification: "Payment pending verification",
-  payment_rejected: "Payment rejected — action required",
-  payment_verified: "Payment verified",
+  payment_pending_verification: "Order received",
+  payment_rejected: "Payment needs attention",
+  payment_verified: "Order confirmed",
   confirmed: "Order confirmed",
   dispatched: "Dispatched",
   delivered: "Delivered",
@@ -87,9 +87,8 @@ export default function OrderConfirmedPage() {
           Thank you, {order.customerName.split(" ")[0]}
         </h1>
         <p className="mt-4 text-sm leading-relaxed text-ink-soft">
-          Your order has been created and your payment screenshot has been
-          received. The DG Closet team will verify the payment and confirm your
-          order.
+          Your order has been placed successfully. You will receive an email with
+          your order ID and details once your order is confirmed.
         </p>
       </div>
 
@@ -141,8 +140,8 @@ export default function OrderConfirmedPage() {
         </dl>
 
         <p className="mt-4 text-xs leading-relaxed text-taupe">
-          Payment method: {order.paymentMethod} · A confirmation email will be
-          sent once transactional email is configured.
+          Payment method: {order.paymentMethod} · Your order details will be
+          emailed to you once your order is confirmed.
         </p>
       </div>
 

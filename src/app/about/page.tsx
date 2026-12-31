@@ -13,7 +13,7 @@ export default function AboutPage() {
     <div className="pb-24">
       <div className="mx-auto max-w-[1400px] px-5 pt-14 sm:px-8">
         <p className="text-xs uppercase tracking-[0.3em] text-taupe">DG Closet</p>
-        <h1 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">About the brand</h1>
+        <h1 className="mt-3 font-serif text-4xl italic leading-none tracking-tight text-ink sm:text-5xl">About the brand</h1>
       </div>
 
       {/* Band 1 — image left, opening text right. */}

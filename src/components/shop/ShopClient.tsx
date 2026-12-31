@@ -64,7 +64,7 @@ function SortMenu({
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="flex items-center gap-3 rounded-full border border-ink/20 bg-white px-5 py-2.5 shadow-soft transition-colors hover:border-mauve-deep"
+        className="flex items-center gap-3 rounded-full border-2 border-mauve-deep/60 bg-white px-5 py-2.5 shadow-soft transition-colors hover:border-mauve-deep"
       >
         <span className="text-[0.65rem] uppercase tracking-[0.2em] text-taupe">
           Sort
@@ -155,10 +155,16 @@ export default function ShopClient({
   const [collection, setCollection] = useState(validInitial);
   const [sort, setSort] = useState<SortKey>("featured");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
+  const pageSize = 8;
 
   useEffect(() => {
     setCollection(validInitial);
   }, [validInitial]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [collection, sort, query]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -174,6 +180,9 @@ export default function ShopClient({
     list = sortProducts(list, sort);
     return list;
   }, [collection, sort, query, products]);
+  const totalPages = Math.max(1, Math.ceil(visible.length / pageSize));
+  const currentPage = Math.min(page, totalPages);
+  const paginated = visible.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
   const selectCollection = (slug: string) => {
     setCollection(slug);
@@ -214,7 +223,7 @@ export default function ShopClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search dresses, collections…"
-            className="input-field w-full rounded-full py-3.5 pl-12 pr-11 text-[0.95rem]"
+            className="input-field w-full rounded-full border-2 border-mauve-deep/60 py-3.5 pl-12 pr-11 text-[0.95rem]"
           />
           {query && (
             <button
@@ -296,14 +305,51 @@ export default function ShopClient({
         <>
           <h2 className="sr-only">Products</h2>
           <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-            {visible.map((product, i) => (
+            {paginated.map((product, i) => (
               <ProductCard
                 key={product.slug}
                 product={product}
                 priority={i < 4}
+                infoStyle="inside"
+                nameCentered
               />
             ))}
           </div>
+          {totalPages > 1 && (
+            <nav aria-label="Collection pages" className="mt-10 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="rounded-full border border-mauve-deep/60 px-4 py-2 text-xs uppercase tracking-[0.15em] text-ink disabled:opacity-30"
+              >
+                Previous
+              </button>
+              {Array.from({ length: totalPages }, (_, index) => index + 1).map((pageNumber) => (
+                <button
+                  key={pageNumber}
+                  type="button"
+                  onClick={() => setPage(pageNumber)}
+                  aria-current={currentPage === pageNumber ? "page" : undefined}
+                  className={`h-9 min-w-9 rounded-full border text-xs ${
+                    currentPage === pageNumber
+                      ? "border-mauve-deep bg-mauve-deep text-white"
+                      : "border-mauve-deep/50 text-ink hover:bg-rose"
+                  }`}
+                >
+                  {pageNumber}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="rounded-full border border-mauve-deep/60 px-4 py-2 text-xs uppercase tracking-[0.15em] text-ink disabled:opacity-30"
+              >
+                Next
+              </button>
+            </nav>
+          )}
         </>
       )}
     </div>

@@ -103,12 +103,22 @@ export async function recordPaymentDecision(
 
   if (outcome === "verified") {
     await sendEmail({
-      event: "payment_verified",
+      event: "order_confirmed",
       to: order.customer.email,
-      subject: subjects.payment_verified(order.orderNumber),
-      html: templates.paymentVerified(order.orderNumber, formatPrice(order.total)),
+      subject: subjects.order_confirmed(order.orderNumber),
+      html: templates.orderConfirmed({
+        customerName: order.customer.fullName,
+        orderNumber: order.orderNumber,
+        orderDate: new Date(order.createdAt).toLocaleDateString("en-GB"),
+        items: order.items.map(
+          (i) => `${i.name} (${i.size}, ${i.color}) × ${i.qty}`,
+        ),
+        total: formatPrice(order.total),
+        paymentStatus: "Received",
+        trackingUrl: trackingUrl(order.orderNumber),
+      }),
       orderNumber: order.orderNumber,
-      dedupeKey: `${order.orderNumber}:payment_verified`,
+      dedupeKey: `${order.orderNumber}:order_confirmed`,
     });
   } else {
     await sendEmail({
@@ -147,11 +157,17 @@ export async function recordStatusChange(
       event: "order_confirmed",
       to: order.customer.email,
       subject: subjects.order_confirmed(order.orderNumber),
-      html: templates.orderConfirmed(
-        order.orderNumber,
-        formatPrice(order.total),
-        trackingUrl(order.orderNumber),
-      ),
+      html: templates.orderConfirmed({
+        customerName: order.customer.fullName,
+        orderNumber: order.orderNumber,
+        orderDate: new Date(order.createdAt).toLocaleDateString("en-GB"),
+        items: order.items.map(
+          (i) => `${i.name} (${i.size}, ${i.color}) × ${i.qty}`,
+        ),
+        total: formatPrice(order.total),
+        paymentStatus: "Received",
+        trackingUrl: trackingUrl(order.orderNumber),
+      }),
       orderNumber: order.orderNumber,
       dedupeKey: `${order.orderNumber}:order_confirmed`,
     });

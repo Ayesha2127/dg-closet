@@ -39,7 +39,7 @@ export default async function CollectionsPage({
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-14 sm:px-8">
       <p className="eyebrow">DG Closet</p>
-      <h1 className="mt-3 font-serif text-4xl text-chocolate sm:text-5xl">
+        <h1 className="mt-3 font-serif text-4xl italic leading-none tracking-tight text-chocolate sm:text-5xl">
         Collections
       </h1>
       <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-soft">

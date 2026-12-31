@@ -75,7 +75,7 @@ export default function FeaturedCollections({
             return (
               <div
                 key={collection.slug}
-                className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] border-2 border-mauve-deep bg-ivory-deep shadow-soft"
+                className="group relative aspect-[3/4] overflow-hidden rounded-[1.75rem] border-2 border-mauve-deep bg-ivory-deep shadow-soft"
               >
                 <Link
                   href={`/collections?collection=${collection.slug}`}

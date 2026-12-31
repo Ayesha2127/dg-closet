@@ -180,9 +180,10 @@ export default function HeroCarousel({ slides }: { slides: HeroVideoSlide[] }) {
           })}
         </div>
 
-        {/* Warm rose overlay — keeps text readable over every video. */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ivory via-rose/75 to-transparent sm:bg-gradient-to-r sm:from-ivory sm:via-rose/70 sm:to-transparent" />
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ivory/70 to-transparent" />
+        {/* Warm overlay — keeps text readable without washing out the video. */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ivory/70 via-rose/25 to-transparent sm:bg-gradient-to-r sm:from-ivory/60 sm:via-rose/20 sm:to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-ivory via-ivory/95 to-transparent" />
+        <div className="absolute inset-x-0 top-0 z-20 h-14 bg-ivory/95" />
       </div>
 
       {/* Content — headline follows the slide, the CTA stays on every slide. */}
@@ -207,7 +208,7 @@ export default function HeroCarousel({ slides }: { slides: HeroVideoSlide[] }) {
         </div>
       </div>
 
-      {/* Slide dots + pause/play (WCAG 2.2.2 — moving content can be paused). */}
+      {/* Slide dots */}
       <div className="absolute inset-x-0 bottom-7 z-10 flex items-center justify-center gap-2.5">
         {slides.map((s, i) => (
           <button
@@ -228,24 +229,6 @@ export default function HeroCarousel({ slides }: { slides: HeroVideoSlide[] }) {
             />
           </button>
         ))}
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-pressed={paused}
-          aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-          className="ml-3 flex h-8 w-8 items-center justify-center rounded-full border border-mauve-deep/50 bg-ivory/80 text-mauve-deep transition-colors hover:bg-ivory"
-        >
-          {paused ? (
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-              <path d="M2.5 1.5v9l7-4.5-7-4.5z" />
-            </svg>
-          ) : (
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-              <rect x="2.5" y="1.5" width="2.5" height="9" rx="0.8" />
-              <rect x="7" y="1.5" width="2.5" height="9" rx="0.8" />
-            </svg>
-          )}
-        </button>
       </div>
     </section>
   );

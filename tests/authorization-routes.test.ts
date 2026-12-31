@@ -176,7 +176,7 @@ describe("server-side authorization regression tests", () => {
     );
     expect(res.status).toBe(200);
     const body = await res.json();
-    expect(body.status).toBe("payment_verified");
+    expect(body.status).toBe("confirmed");
   });
 
   it("requires orders.update for internal notes and returns 404 for missing orders", async () => {
