@@ -48,6 +48,7 @@ export default function FestiveCollection({ products }: { products: Product[] })
               priority={i < 4}
               showVideo
               infoStyle="inside"
+              uppercaseName
               href="/collections?collection=festive-edit"
             />
           ))}

@@ -9,7 +9,6 @@ import WishlistButton from "@/components/WishlistButton";
 import QuickAddButton from "@/components/QuickAddButton";
 import { usePrefersReducedMotion } from "@/components/use-prefers-reduced-motion";
 import { useAutoplayInView } from "@/components/use-autoplay-in-view";
-import { useDesktopMedia } from "@/components/use-desktop-media";
 
 export default function ProductCard({
   product,
@@ -17,6 +16,7 @@ export default function ProductCard({
   showVideo = false,
   href,
   infoStyle = "below",
+  uppercaseName = false,
 }: {
   product: Product;
   priority?: boolean;
@@ -26,11 +26,11 @@ export default function ProductCard({
   href?: string;
   /** "inside" overlays the name and price on the card (homepage style). */
   infoStyle?: "below" | "inside";
+  uppercaseName?: boolean;
 }) {
   const cardVideoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const isDesktop = useDesktopMedia();
-  const cardVideo = showVideo && isDesktop
+  const cardVideo = showVideo
     ? (product.video ??
       product.images.find((src) => isVideoSrc(src)) ??
       null)
@@ -90,7 +90,7 @@ export default function ProductCard({
                     Sold out
                   </span>
                 )}
-                <h3 className="block break-words font-serif text-lg leading-tight text-ivory transition-colors group-hover:text-rose sm:text-2xl">
+                <h3 className={`block break-words font-serif text-lg leading-tight text-ivory transition-colors group-hover:text-rose sm:text-2xl ${uppercaseName ? "uppercase" : ""}`}>
                   {product.name}
                 </h3>
               </span>

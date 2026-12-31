@@ -1,10 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { usePrefersReducedMotion } from "@/components/use-prefers-reduced-motion";
 import { useAutoplayInView } from "@/components/use-autoplay-in-view";
-import { useDesktopMedia } from "@/components/use-desktop-media";
 
 export default function MotionVideo({
   src,
@@ -19,22 +17,7 @@ export default function MotionVideo({
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const isDesktop = useDesktopMedia();
-  useAutoplayInView(ref, reducedMotion || !isDesktop);
-
-  if (!isDesktop) {
-    return poster ? (
-      <Image
-        src={poster}
-        alt=""
-        aria-hidden="true"
-        fill
-        sizes="(max-width: 640px) 50vw, 25vw"
-        quality={65}
-        className={className}
-      />
-    ) : null;
-  }
+  useAutoplayInView(ref, reducedMotion);
 
   return (
     <video

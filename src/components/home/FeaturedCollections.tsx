@@ -104,7 +104,7 @@ export default function FeaturedCollections({
                     {priceLabel(collection.slug, products)}
                   </span>
                   <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
-                    <span className="block break-words font-serif text-lg leading-tight text-ivory sm:text-2xl">
+                    <span className="block break-words font-serif text-lg uppercase leading-tight text-ivory sm:text-2xl">
                       {collection.name}
                     </span>
                     <span className="mt-1 block text-[0.6rem] uppercase tracking-[0.2em] text-rose opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:text-[0.65rem] sm:tracking-[0.25em]">
