@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #faf6f0;
+  --color-ivory-deep: #f2ebe2;
+  --color-blush: #ecd9d3;
+  --color-nude: #e8d7da;
+  --color-taupe: #70636a;
+  --color-chocolate: #362d33;
+  --color-ink: #1f1b18;
+  --color-ink-soft: #575059;
+
+  --color-rose: #f6e7ec;
+  --color-mauve: #cfa9bb;
+  --color-mauve-deep: #875c73;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 12px 32px -16px rgb(31 27 24 / 0.22);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-rose);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mauve-deep);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Component classes live in the components layer so Tailwind utilities
+   (e.g. pl-12, rounded-full, w-64) can still override them. */
+@layer components {
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-mauve-deep);
+  }
+
+  .eyebrow::before {
+    content: "";
+    display: block;
+    height: 1px;
+    width: 2rem;
+    background-color: var(--color-mauve);
+    flex-shrink: 0;
+  }
+
+  .eyebrow-light {
+    color: var(--color-rose);
+  }
+
+  .eyebrow-light::before {
+    background-color: var(--color-mauve);
+  }
+
+  .btn-primary {
+    display: inline-block;
+    border-radius: 9999px;
+    background-color: var(--color-chocolate);
+    color: #ffffff;
+    padding: 0.95rem 2.25rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s var(--ease-soft),
+      transform 0.3s var(--ease-soft);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--color-mauve-deep);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary:disabled {
+    background-color: rgb(31 27 24 / 0.3);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-outline {
+    display: inline-block;
+    border-radius: 9999px;
+    border: 1px solid rgb(139 95 119 / 0.45);
+    color: var(--color-mauve-deep);
+    padding: 0.9rem 2.25rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition:
+      background-color 0.3s var(--ease-soft),
+      border-color 0.3s var(--ease-soft),
+      color 0.3s var(--ease-soft);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--color-mauve-deep);
+    border-color: var(--color-mauve-deep);
+    color: #ffffff;
+  }
+
+  .link-underline {
+    border-bottom: 1px solid rgb(31 27 24 / 0.4);
+    padding-bottom: 0.3rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    transition:
+      border-color 0.3s var(--ease-soft),
+      color 0.3s var(--ease-soft);
+  }
+
+  .link-underline:hover {
+    border-color: var(--color-mauve-deep);
+    color: var(--color-mauve-deep);
+  }
+
+  .input-field {
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid rgb(31 27 24 / 0.15);
+    padding: 0.8rem 1rem;
+    font-size: 0.9rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s var(--ease-soft);
+  }
+
+  .input-field::placeholder {
+    color: rgb(87 80 89 / 0.85);
+  }
+
+  .input-field:focus {
+    border-color: var(--color-mauve-deep);
+    outline: none;
+  }
+
+  /* Keep a clearly visible keyboard focus ring on inputs (WCAG 2.4.7). */
+  .input-field:focus-visible {
+    outline: 2px solid var(--color-mauve-deep);
+    outline-offset: 2px;
+  }
+
+  .input-field[aria-invalid="true"] {
+    border-color: #a4433f;
+  }
+}
+
+@keyframes dg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dg-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dg-preloader-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes dg-preloader-logo {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dg-preloader-shine {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes dg-preloader-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes dg-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-reveal {
+  animation: dg-fade-up 0.7s var(--ease-soft) both;
+}
+
+@utility animate-fade-in {
+  animation: dg-fade-in 0.5s var(--ease-soft) both;
+}
+
+@utility animate-menu-in {
+  animation: dg-menu-in 0.22s var(--ease-soft) both;
+}
+
+@utility animate-preloader-line {
+  animation: dg-preloader-line 1.1s var(--ease-soft) 0.15s both;
+  transform-origin: center;
+}
+
+@utility animate-preloader-logo {
+  animation: dg-preloader-logo 0.9s var(--ease-soft) both;
+}
+
+@utility animate-preloader-shine {
+  animation: dg-preloader-shine 1.4s var(--ease-soft) 0.5s infinite;
+}
+
+@utility animate-preloader-pulse {
+  animation: dg-preloader-soft-pulse 2s ease-in-out infinite;
+}
+
+/** Infinite right-to-left marquee — track holds two identical copies. */
+@utility animate-marquee {
+  animation: dg-marquee 80s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
