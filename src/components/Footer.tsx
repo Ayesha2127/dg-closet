@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { readStoreConfig } from "@/lib/server/store-config";
+import { getPublicStoreConfig } from "@/lib/server/public-data";
 import { INSTAGRAM, INSTAGRAM_SECONDARY } from "@/config/social";
 
 const shopLinks = [
@@ -46,7 +46,7 @@ function InstagramIcon() {
 }
 
 export default async function Footer() {
-  const cfg = await readStoreConfig();
+  const cfg = await getPublicStoreConfig();
   const contactEmail = cfg.contactEmail;
 
   return (

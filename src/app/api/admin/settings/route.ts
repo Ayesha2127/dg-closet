@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRevalidateTag } from "@/lib/server/revalidate";
 import { requirePermission } from "@/lib/server/session";
 import { rateLimit, readAdmin, verifyActivationKey } from "@/lib/server/admin";
 import { writeStoreConfig } from "@/lib/server/store-config";
@@ -108,6 +109,7 @@ export async function POST(request: Request) {
       hasContactEmail: Boolean(result.cfg.contactEmail),
     },
   });
+  safeRevalidateTag("store-config");
 
   return NextResponse.json({ ok: true });
 }

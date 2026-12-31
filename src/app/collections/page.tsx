@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import ShopClient from "@/components/shop/ShopClient";
-import { getCatalog } from "@/lib/catalog";
+import { getPublicCollections, getPublicProducts } from "@/lib/server/public-data";
 
 export const metadata: Metadata = {
   title: "Collections",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function CollectionsPage({
   searchParams,
@@ -21,10 +21,9 @@ export default async function CollectionsPage({
   searchParams: Promise<{ collection?: string }>;
 }) {
   const { collection } = await searchParams;
-  const catalog = getCatalog();
   const [products, collections] = await Promise.all([
-    catalog.listProducts(),
-    catalog.listCollections(),
+    getPublicProducts(),
+    getPublicCollections(),
   ]);
 
   const requestedCollection = collection

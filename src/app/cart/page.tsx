@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import CartView from "@/components/cart/CartView";
-import { getCatalog } from "@/lib/catalog";
+import { getPublicProducts } from "@/lib/server/public-data";
 
 export const metadata: Metadata = {
   title: "Your cart",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function CartPage() {
-  const products = await getCatalog().listProducts();
+  const products = await getPublicProducts();
   const covers = Object.fromEntries(
     products.map((p) => [p.slug, p.coverImage]),
   );

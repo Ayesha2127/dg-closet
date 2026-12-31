@@ -4,10 +4,11 @@ import { notFound, redirect } from "next/navigation";
 import ProductGallery from "@/components/product/ProductGallery";
 import PurchasePanel from "@/components/product/PurchasePanel";
 import ProductCard from "@/components/ProductCard";
-import { getCatalog, isVideoSrc, type Product } from "@/lib/catalog";
+import { isVideoSrc, type Product } from "@/lib/catalog";
+import { getPublicProduct, getPublicProducts } from "@/lib/server/public-data";
 import { absoluteMediaUrl, metaDescription, serialiseJsonLd, siteUrl } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({
   params,
@@ -15,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await getCatalog().getProduct(slug);
+  const product = await getPublicProduct(slug);
   if (!product) return { title: "Product" };
   return {
     title: product.name,
@@ -71,12 +72,11 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const catalog = getCatalog();
-  const product = await catalog.getProduct(slug);
+  const product = await getPublicProduct(slug);
   if (!product) notFound();
   if (product.slug !== slug) redirect(`/products/${product.slug}`);
 
-  const all = await catalog.listProducts();
+  const all = await getPublicProducts();
   const related = all
     .filter((p) => p.slug !== product.slug && p.featured)
     .slice(0, 4);

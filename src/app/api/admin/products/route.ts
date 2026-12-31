@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRevalidateTag } from "@/lib/server/revalidate";
 import { requirePermission } from "@/lib/server/session";
 import { getCatalog, type ProductInput } from "@/lib/catalog";
 import { CatalogError } from "@/lib/catalog/errors";
@@ -84,6 +85,7 @@ export async function POST(request: Request) {
     } catch (err) {
       console.error("Product created but audit append failed:", err);
     }
+    safeRevalidateTag("catalog");
     return NextResponse.json({ ok: true, product }, { status: 201 });
   } catch (err) {
     if (err instanceof CatalogError) {

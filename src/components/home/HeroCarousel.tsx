@@ -56,15 +56,34 @@ export default function HeroCarousel({ slides }: { slides: HeroVideoSlide[] }) {
 
   // Play only the active panel's video.
   useEffect(() => {
-    videoRefs.current.forEach((video, i) => {
-      if (!video) return;
-      if (i === index && !paused && !failed[i % count]) {
-        const p = video.play();
-        if (p) p.catch(() => undefined);
-      } else {
-        video.pause();
-      }
-    });
+    let cancelled = false;
+    const videos = videoRefs.current;
+    const timers: number[] = [];
+    const playActive = () => {
+      if (cancelled) return;
+      videos.forEach((video, i) => {
+        if (!video) return;
+        if (i === index && !paused && !failed[i % count]) {
+          video.play().catch(() => undefined);
+        } else {
+          video.pause();
+        }
+      });
+    };
+
+    if (document.readyState === "complete") {
+      timers.push(window.setTimeout(playActive, 100));
+    } else {
+      window.addEventListener("load", playActive, { once: true });
+      timers.push(window.setTimeout(playActive, 1200));
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", playActive);
+      timers.forEach((timer) => window.clearTimeout(timer));
+      videos.forEach((video) => video?.pause());
+    };
   }, [index, paused, failed, count]);
 
   // After the transition into the cloned first panel completes, snap back
@@ -150,13 +169,7 @@ export default function HeroCarousel({ slides }: { slides: HeroVideoSlide[] }) {
                     muted
                     loop
                     playsInline
-                    preload={
-                      i === index
-                        ? "auto"
-                        : Math.abs(i - index) === 1
-                          ? "metadata"
-                          : "none"
-                    }
+                    preload="none"
                     onError={() => markFailed(i)}
                     aria-hidden="true"
                     className="relative h-full w-full object-contain"

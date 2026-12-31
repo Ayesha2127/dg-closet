@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { formatPrice, type Product } from "@/data/products";
 import { useCart } from "@/lib/cart";
 import { useDialogFocus } from "@/components/use-dialog-focus";
@@ -86,7 +87,12 @@ export default function QuickAddButton({ product }: { product: Product }) {
     <>
       <button
         type="button"
-        onClick={openPicker}
+        onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          openPicker();
+        }}
+        onMouseDown={(event) => event.stopPropagation()}
         disabled={!productAvailable}
         aria-label={
           added
@@ -111,9 +117,9 @@ export default function QuickAddButton({ product }: { product: Product }) {
       </button>
 
       {/* Size/colour picker — quick add never defaults a size. */}
-      {pickerOpen && (
+      {pickerOpen && createPortal(
         <div
-          className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-4 sm:items-center"
+          className="pointer-events-auto fixed inset-0 z-[80] flex items-end justify-center bg-ink/40 p-4 sm:items-center"
           role="dialog"
           aria-modal="true"
           aria-label={`Choose options for ${product.name}`}
@@ -122,8 +128,12 @@ export default function QuickAddButton({ product }: { product: Product }) {
           <div
             ref={dialogRef}
             tabIndex={-1}
-            className="w-full max-w-sm rounded-[1.25rem] border border-mauve/40 bg-ivory p-6 shadow-soft"
-            onClick={(e) => e.stopPropagation()}
+            className="pointer-events-auto w-full max-w-sm rounded-[1.25rem] border border-mauve/40 bg-ivory p-6 shadow-soft"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+            }}
+            onMouseDown={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
@@ -158,7 +168,9 @@ export default function QuickAddButton({ product }: { product: Product }) {
                   <button
                     key={s}
                     type="button"
-                    onClick={() => {
+                    onClick={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
                       setPickedSize(s);
                       setPickerError(null);
                     }}
@@ -186,7 +198,9 @@ export default function QuickAddButton({ product }: { product: Product }) {
                     <button
                       key={c}
                       type="button"
-                      onClick={() => {
+                      onClick={(event) => {
+                        event.preventDefault();
+                        event.stopPropagation();
                         setPickedColor(c);
                         setPickerError(null);
                       }}
@@ -213,13 +227,18 @@ export default function QuickAddButton({ product }: { product: Product }) {
 
             <button
               type="button"
-              onClick={confirmAdd}
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+                confirmAdd();
+              }}
               className="btn-primary mt-2 w-full"
             >
               Add to cart
             </button>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

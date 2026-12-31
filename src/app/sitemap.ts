@@ -1,18 +1,17 @@
 import type { MetadataRoute } from "next";
-import { getCatalog } from "@/lib/catalog";
+import { getPublicCollections, getPublicProducts } from "@/lib/server/public-data";
 import { siteUrl } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 /**
  * Public sitemap — static pages, collections and published products.
  * Admin, studio, cart, checkout, wishlist and API routes are excluded.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const catalog = getCatalog();
   const [products, collections] = await Promise.all([
-    catalog.listProducts(),
-    catalog.listCollections(),
+    getPublicProducts(),
+    getPublicCollections(),
   ]);
 
   const now = new Date();

@@ -5,10 +5,10 @@ import FeaturedCollections from "@/components/home/FeaturedCollections";
 import FestiveCollection from "@/components/home/FestiveCollection";
 import WinterCollection from "@/components/home/WinterCollection";
 import HappyCustomers from "@/components/home/HappyCustomers";
-import { getCatalog } from "@/lib/catalog";
+import { getPublicCollections, getPublicProducts } from "@/lib/server/public-data";
 import { siteUrl } from "@/lib/seo";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: { absolute: "DG Closet — Premium Feminine Clothing" },
@@ -26,10 +26,9 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const catalog = getCatalog();
   const [products, collections] = await Promise.all([
-    catalog.listProducts(),
-    catalog.listCollections(),
+    getPublicProducts(),
+    getPublicCollections(),
   ]);
 
   return (

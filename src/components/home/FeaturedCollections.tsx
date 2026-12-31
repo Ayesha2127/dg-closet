@@ -94,6 +94,7 @@ export default function FeaturedCollections({
                         alt={collection.name}
                         fill
                         sizes="(max-width: 640px) 50vw, 25vw"
+                        quality={65}
                         className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.05]"
                       />
                     )

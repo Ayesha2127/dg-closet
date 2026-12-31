@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { readStoreConfig } from "@/lib/server/store-config";
+import { getPublicStoreConfig } from "@/lib/server/public-data";
 import type { DeliveryCharges } from "@/config/delivery";
 
 export const metadata: Metadata = {
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/faq" },
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 function faqsFor(charges: DeliveryCharges): { q: string; a: string | string[] }[] {
   return [
@@ -62,7 +62,7 @@ function faqsFor(charges: DeliveryCharges): { q: string; a: string | string[] }[
 }
 
 export default async function FaqPage() {
-  const cfg = await readStoreConfig();
+  const cfg = await getPublicStoreConfig();
   const faqs = faqsFor(cfg.deliveryCharges);
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-14 sm:px-8">

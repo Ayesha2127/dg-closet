@@ -24,6 +24,7 @@ export default function AboutPage() {
             alt="DG Closet editorial"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
+            quality={65}
             className="object-cover"
             priority
           />
@@ -78,6 +79,7 @@ export default function AboutPage() {
             alt="DG Closet tags arranged on fabric"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
+            quality={65}
             className="object-cover"
           />
         </div>

@@ -9,6 +9,7 @@ import WishlistButton from "@/components/WishlistButton";
 import QuickAddButton from "@/components/QuickAddButton";
 import { usePrefersReducedMotion } from "@/components/use-prefers-reduced-motion";
 import { useAutoplayInView } from "@/components/use-autoplay-in-view";
+import { useDesktopMedia } from "@/components/use-desktop-media";
 
 export default function ProductCard({
   product,
@@ -28,7 +29,8 @@ export default function ProductCard({
 }) {
   const cardVideoRef = useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const cardVideo = showVideo
+  const isDesktop = useDesktopMedia();
+  const cardVideo = showVideo && isDesktop
     ? (product.video ??
       product.images.find((src) => isVideoSrc(src)) ??
       null)
@@ -62,6 +64,7 @@ export default function ProductCard({
               alt={product.name}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              quality={65}
               priority={priority}
               style={{ objectPosition: product.coverPos || undefined }}
               className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.04]"

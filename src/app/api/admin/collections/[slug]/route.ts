@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRevalidateTag } from "@/lib/server/revalidate";
 import { requirePermission } from "@/lib/server/session";
 import { getCatalog } from "@/lib/catalog";
 import { CatalogError } from "@/lib/catalog/errors";
@@ -125,6 +126,7 @@ export async function PATCH(request: Request, { params }: Params) {
     } catch (err) {
       console.error("Collection updated but audit append failed:", err);
     }
+    safeRevalidateTag("catalog");
     return NextResponse.json({ ok: true, collection: updated });
   } catch (err) {
     if (err instanceof CatalogError) {
@@ -188,6 +190,7 @@ export async function DELETE(_request: Request, { params }: Params) {
   } catch (err) {
     console.error("Collection deleted but audit append failed:", err);
   }
+  safeRevalidateTag("catalog");
 
   return NextResponse.json({ ok: true });
 }

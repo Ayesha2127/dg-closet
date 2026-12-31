@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getCatalog } from "@/lib/catalog";
+import { getPublicProducts } from "@/lib/server/public-data";
 import WishlistView from "@/components/WishlistView";
 
 export const metadata: Metadata = {
@@ -7,10 +7,10 @@ export const metadata: Metadata = {
   description: "Pieces you saved at DG Closet.",
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function WishlistPage() {
-  const products = await getCatalog().listProducts();
+  const products = await getPublicProducts();
   return (
     <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-14 sm:px-8">
       <p className="eyebrow">Saved for later</p>

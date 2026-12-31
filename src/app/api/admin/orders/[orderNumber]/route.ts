@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { safeRevalidateTag } from "@/lib/server/revalidate";
 import { getSessionUser, requirePermission } from "@/lib/server/session";
 import { findOrder, updateOrder, type OrderStatus } from "@/lib/orders";
 import { appendAudit } from "@/lib/server/audit";
@@ -113,6 +114,7 @@ export async function PATCH(request: Request, { params }: Params) {
         note: body.note,
       });
       if (decision.changed) {
+        safeRevalidateTag("catalog");
         const deductions = (decision.order.stockLedger ?? []).filter(
           (entry) => entry.type === "deduction",
         );
@@ -199,6 +201,7 @@ export async function PATCH(request: Request, { params }: Params) {
           note: body.note,
         });
         if (cancelled.restocked) {
+          safeRevalidateTag("catalog");
           const restorations = (cancelled.order.stockLedger ?? []).filter(
             (entry) => entry.type === "restoration",
           );

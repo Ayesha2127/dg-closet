@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { readStoreConfig } from "@/lib/server/store-config";
+import { getPublicStoreConfig } from "@/lib/server/public-data";
 import { INSTAGRAM } from "@/config/social";
 
 export const metadata: Metadata = {
@@ -8,10 +8,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export default async function ContactPage() {
-  const cfg = await readStoreConfig();
+  const cfg = await getPublicStoreConfig();
   const contactEmail = cfg.contactEmail;
 
   return (

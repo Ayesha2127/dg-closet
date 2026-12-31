@@ -27,6 +27,7 @@ function ReviewRow({ decorative = false }: { decorative?: boolean }) {
             alt={decorative ? "" : `Happy customer ${i + 1}`}
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1024px) 25vw, 17vw"
+            quality={65}
             className="object-contain"
           />
         </div>
