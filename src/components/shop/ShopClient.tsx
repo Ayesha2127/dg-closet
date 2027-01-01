@@ -242,7 +242,13 @@ export default function ShopClient({
         <SortMenu value={sort} onChange={setSort} />
       </div>
 
-      {activeCollection?.description && (
+          {activeCollection?.outOfStock && (
+            <div className="mt-6 rounded-sm border border-mauve-deep bg-rose/50 px-6 py-4 text-sm font-medium text-mauve-deep">
+              This collection is currently out of stock.
+            </div>
+          )}
+
+          {activeCollection?.description && (
         <div className="mt-6 rounded-sm border border-mauve bg-rose/40 px-6 py-5">
           <p className="eyebrow">{activeCollection.name}</p>
           <div className="mt-3">

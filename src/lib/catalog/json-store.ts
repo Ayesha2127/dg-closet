@@ -179,6 +179,7 @@ function createProductFromInput(input: ProductInput, data: CatalogFile): Product
     variants: variantRecords,
     collection: collection.name,
     collectionSlug: collection.slug,
+    collectionOutOfStock: collection.outOfStock ?? false,
     price: input.price,
     coverImage: images.find((src) => !isVideoSrc(src)) ?? "",
     images,
@@ -316,6 +317,7 @@ export const jsonCatalog: Catalog = {
         legacySlugs: uniqueLegacySlugs.length > 0 ? uniqueLegacySlugs : undefined,
         collection: collection.name,
         collectionSlug: collection.slug,
+        collectionOutOfStock: collection.outOfStock ?? false,
         price: merged.price,
         images,
         coverImage:
@@ -382,6 +384,7 @@ export const jsonCatalog: Catalog = {
         slug,
         name,
         homeFeatured: input.homeFeatured ?? false,
+        outOfStock: input.outOfStock ?? false,
         coverImage: input.coverImage ?? "",
         coverVideo: input.coverVideo ?? null,
         description: input.description ?? null,
@@ -453,16 +456,22 @@ export const jsonCatalog: Catalog = {
         slug: newSlug,
         name,
         homeFeatured: input.homeFeatured ?? existing.homeFeatured ?? false,
+        outOfStock: input.outOfStock ?? existing.outOfStock ?? false,
         legacySlugs: uniqueLegacySlugs.length > 0 ? uniqueLegacySlugs : undefined,
         coverImage: input.coverImage ?? existing.coverImage,
         coverVideo: input.coverVideo !== undefined ? input.coverVideo : (existing.coverVideo ?? null),
         description: input.description !== undefined ? input.description : existing.description,
       };
       data.collections[index] = collection;
-      if (newSlug !== existing.slug || name !== existing.name) {
+      if (newSlug !== existing.slug || name !== existing.name || collection.outOfStock !== existing.outOfStock) {
         data.products = data.products.map((p) =>
           p.collectionSlug === existing.slug || Boolean(existing.legacySlugs?.includes(p.collectionSlug))
-            ? { ...p, collection: name, collectionSlug: newSlug }
+            ? {
+                ...p,
+                collection: name,
+                collectionSlug: newSlug,
+                collectionOutOfStock: collection.outOfStock ?? false,
+              }
             : p,
         );
       }

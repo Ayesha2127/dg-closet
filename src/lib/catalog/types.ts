@@ -20,6 +20,7 @@ export type Product = {
   variants?: ProductVariant[];
   collection: string;
   collectionSlug: string;
+  collectionOutOfStock?: boolean;
   /** Price in PKR. null = not set yet (never invented). */
   price: number | null;
   coverImage: string;
@@ -44,6 +45,7 @@ export type Collection = {
   name: string;
   legacySlugs?: string[];
   homeFeatured?: boolean;
+  outOfStock?: boolean;
   coverImage: string;
   coverVideo?: string | null;
   description: string | null;
@@ -63,6 +65,7 @@ export type ProductInput = {
   }>;
   collectionSlug: string;
   collectionName?: string;
+  collectionOutOfStock?: boolean;
   price: number | null;
   description: string;
   sizes: string[];
@@ -82,6 +85,7 @@ export type CollectionInput = {
   name: string;
   slug?: string;
   homeFeatured?: boolean;
+  outOfStock?: boolean;
   coverImage?: string;
   coverVideo?: string | null;
   description?: string | null;
@@ -91,6 +95,7 @@ export type CollectionPatch = {
   name?: string;
   slug?: string;
   homeFeatured?: boolean;
+  outOfStock?: boolean;
   coverImage?: string;
   coverVideo?: string | null;
   description?: string | null;

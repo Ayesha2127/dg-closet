@@ -22,6 +22,7 @@ export default async function CartPage() {
         stock: p.stock,
         inventoryMode: p.inventoryMode ?? "legacy",
         variants: p.variants ?? [],
+        collectionOutOfStock: p.collectionOutOfStock ?? false,
       },
     ]),
   );

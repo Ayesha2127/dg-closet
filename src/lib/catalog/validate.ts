@@ -185,6 +185,10 @@ export function validateProductInput(
   if (body.published !== undefined && typeof body.published !== "boolean") {
     return "Invalid published setting.";
   }
+  if (body.collectionOutOfStock !== undefined && typeof body.collectionOutOfStock !== "boolean") {
+    return "Invalid collection availability.";
+  }
+
   if (body.collectionName !== undefined) {
     if (typeof body.collectionName !== "string" || body.collectionName.length > 80) {
       return "Invalid collection name.";
@@ -244,6 +248,10 @@ export function validateCollectionInput(
 
   if (body.homeFeatured !== undefined && typeof body.homeFeatured !== "boolean") {
     return "Invalid featured collection setting.";
+  }
+
+  if (body.outOfStock !== undefined && typeof body.outOfStock !== "boolean") {
+    return "Invalid out-of-stock setting.";
   }
 
   return null;

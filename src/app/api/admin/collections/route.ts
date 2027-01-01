@@ -45,6 +45,7 @@ export async function POST(request: Request) {
     name?: unknown;
     slug?: unknown;
     homeFeatured?: unknown;
+    outOfStock?: unknown;
     description?: unknown;
     coverImage?: unknown;
     coverVideo?: unknown;
@@ -81,9 +82,10 @@ export async function POST(request: Request) {
           ? body.coverVideo.trim() || null
           : undefined;
   const homeFeatured = typeof body.homeFeatured === "boolean" ? body.homeFeatured : undefined;
+  const outOfStock = typeof body.outOfStock === "boolean" ? body.outOfStock : undefined;
 
   const problem = validateCollectionInput(
-    { name, slug: explicitSlug || undefined, description, coverImage, coverVideo, homeFeatured },
+    { name, slug: explicitSlug || undefined, description, coverImage, coverVideo, homeFeatured, outOfStock },
     { partial: false },
   );
   if (problem) return NextResponse.json({ error: problem }, { status: 400 });
@@ -99,6 +101,7 @@ export async function POST(request: Request) {
       name,
       slug,
       homeFeatured,
+      outOfStock,
       description,
       coverImage,
       coverVideo,

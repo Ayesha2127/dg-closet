@@ -26,6 +26,10 @@ export function mergeProductInput(
       body.collectionSlug !== undefined ? body.collectionSlug : existing.collectionSlug,
     collectionName:
       body.collectionName !== undefined ? body.collectionName : existing.collection,
+    collectionOutOfStock:
+      body.collectionOutOfStock !== undefined
+        ? body.collectionOutOfStock
+        : (existing.collectionOutOfStock ?? false),
     price: body.price !== undefined ? body.price : existing.price,
     description: body.description !== undefined ? body.description : existing.description,
     sizes: body.sizes !== undefined ? body.sizes : existing.sizes,

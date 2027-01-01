@@ -18,8 +18,9 @@ export const FEATURED_COLLECTION_SLUGS = [
   "gulnaar",
 ] as const;
 
-function priceLabel(collectionSlug: string, products: Product[]): string {
-  const range = collectionPriceRange(collectionSlug, products);
+function priceLabel(collection: Collection, products: Product[]): string {
+  if (collection.outOfStock) return "Out of stock";
+  const range = collectionPriceRange(collection.slug, products);
   if (!range) return "Price to be announced";
   if (range.min === range.max) return formatPrice(range.min);
   return `${formatPrice(range.min)} – ${formatPrice(range.max)}`;
@@ -101,7 +102,7 @@ export default function FeaturedCollections({
                   )}
                   <span className="absolute inset-0 bg-gradient-to-t from-chocolate/80 via-transparent to-transparent" />
                   <span className="absolute left-3 top-3 rounded-full bg-ivory/90 px-2.5 py-1 text-[0.65rem] font-medium text-ink shadow-soft sm:left-4 sm:top-4 sm:px-3 sm:text-xs">
-                    {priceLabel(collection.slug, products)}
+                    {priceLabel(collection, products)}
                   </span>
                   <span className="absolute inset-x-0 bottom-0 p-3.5 sm:p-5">
                     <span className="block break-words font-serif text-lg uppercase leading-tight text-ivory sm:text-2xl">

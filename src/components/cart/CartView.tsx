@@ -21,6 +21,7 @@ type VariantOptions = {
   stock?: number;
   inventoryMode?: InventoryMode;
   variants?: ProductVariant[];
+  collectionOutOfStock?: boolean;
 };
 
 export default function CartView({
@@ -95,6 +96,7 @@ export default function CartView({
           name: editing.name,
           collection: "",
           collectionSlug: "",
+          collectionOutOfStock: editingVariant.collectionOutOfStock ?? false,
           price: editing.price,
           coverImage: editing.coverImage,
           images: [],

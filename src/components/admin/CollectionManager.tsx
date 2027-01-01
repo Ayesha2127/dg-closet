@@ -11,6 +11,7 @@ type Collection = {
   slug: string;
   name: string;
   homeFeatured?: boolean;
+  outOfStock?: boolean;
   coverImage: string;
   description: string | null;
 };
@@ -35,6 +36,7 @@ export default function CollectionManager({
   const [createDescription, setCreateDescription] = useState("");
   const [createCoverImage, setCreateCoverImage] = useState("");
   const [createHomeFeatured, setCreateHomeFeatured] = useState(false);
+  const [createOutOfStock, setCreateOutOfStock] = useState(false);
   const [createSlugTouched, setCreateSlugTouched] = useState(false);
 
   const [editingSlug, setEditingSlug] = useState<string | null>(null);
@@ -43,6 +45,7 @@ export default function CollectionManager({
   const [editDescription, setEditDescription] = useState("");
   const [editCoverImage, setEditCoverImage] = useState("");
   const [editHomeFeatured, setEditHomeFeatured] = useState(false);
+  const [editOutOfStock, setEditOutOfStock] = useState(false);
 
   useEffect(() => {
     if (!createSlugTouched) setCreateSlug(slugify(createName));
@@ -94,6 +97,7 @@ export default function CollectionManager({
     setCreateDescription("");
     setCreateCoverImage("");
     setCreateHomeFeatured(false);
+    setCreateOutOfStock(false);
     setCreateSlugTouched(false);
     setError(null);
   };
@@ -114,6 +118,7 @@ export default function CollectionManager({
       name,
       slug,
       homeFeatured: createHomeFeatured,
+      outOfStock: createOutOfStock,
       description: createDescription.trim() || null,
       coverImage: createCoverImage.trim() || "",
     });
@@ -130,6 +135,7 @@ export default function CollectionManager({
     setEditDescription(collection.description ?? "");
     setEditCoverImage(collection.coverImage ?? "");
     setEditHomeFeatured(collection.homeFeatured ?? false);
+    setEditOutOfStock(collection.outOfStock ?? false);
     setError(null);
   };
 
@@ -151,6 +157,7 @@ export default function CollectionManager({
         name,
         slug,
         homeFeatured: editHomeFeatured,
+        outOfStock: editOutOfStock,
         description: editDescription.trim() || null,
         coverImage: editCoverImage.trim() || "",
       },
@@ -284,6 +291,15 @@ export default function CollectionManager({
             />
             Show in the Featured Collection homepage section
           </label>
+          <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm text-ink">
+            <input
+              type="checkbox"
+              checked={createOutOfStock}
+              onChange={(e) => setCreateOutOfStock(e.target.checked)}
+              className="h-4 w-4 accent-[#8b5f77]"
+            />
+            Collection out of stock
+          </label>
           <div className="mt-5 flex flex-wrap gap-3">
             <button type="submit" disabled={busy} className="btn-primary disabled:opacity-50">
               {busy ? "Saving…" : "Save collection"}
@@ -373,6 +389,15 @@ export default function CollectionManager({
                       />
                       Show in the Featured Collection homepage section
                     </label>
+                    <label className="mt-4 flex cursor-pointer items-center gap-2 text-sm text-ink">
+                      <input
+                        type="checkbox"
+                        checked={editOutOfStock}
+                        onChange={(e) => setEditOutOfStock(e.target.checked)}
+                        className="h-4 w-4 accent-[#8b5f77]"
+                      />
+                      Collection out of stock
+                    </label>
                     <div className="mt-4 flex flex-wrap gap-3">
                       <button type="button" disabled={busy} onClick={() => void submitEdit(collection)} className="btn-primary disabled:opacity-50">
                         Save changes
@@ -402,6 +427,7 @@ export default function CollectionManager({
                       <p className="mt-1 text-xs uppercase tracking-[0.12em] text-taupe">
                         /{collection.slug} · {count} product{count === 1 ? "" : "s"}
                         {count === 0 && " · empty"}
+                        {collection.outOfStock && " · out of stock"}
                       </p>
                       {collection.description && (
                         <p className="mt-2 line-clamp-2 text-sm text-ink-soft">

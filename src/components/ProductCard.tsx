@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef } from "react";
 import { formatPrice, type Product } from "@/data/products";
 import { isVideoSrc } from "@/lib/catalog/types";
+import { isProductAvailable } from "@/lib/catalog/variants";
 import WishlistButton from "@/components/WishlistButton";
 import QuickAddButton from "@/components/QuickAddButton";
 import { usePrefersReducedMotion } from "@/components/use-prefers-reduced-motion";
@@ -87,7 +88,7 @@ export default function ProductCard({
                 {formatPrice(product.price)}
               </span>
               <span className={`absolute inset-x-0 bottom-0 p-3.5 sm:p-5 ${nameCentered ? "text-center" : ""}`}>
-                {product.stock === 0 && (
+                {!isProductAvailable(product) && (
                   <span className="mb-1 inline-block rounded-full bg-ink/70 px-2.5 py-0.5 text-[10px] uppercase tracking-[0.18em] text-ivory">
                     Sold out
                   </span>
@@ -114,7 +115,7 @@ export default function ProductCard({
                 {product.collection}
               </p>
             )}
-            {product.stock === 0 && (
+            {!isProductAvailable(product) && (
               <p className="mt-1 text-xs uppercase tracking-[0.18em] text-mauve-deep">
                 Sold out
               </p>

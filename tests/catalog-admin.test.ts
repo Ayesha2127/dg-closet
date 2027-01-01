@@ -3,6 +3,8 @@ import path from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
 import { getCatalog } from "@/lib/catalog";
 import type { ProductInput } from "@/lib/catalog/types";
+import { isProductAvailable } from "@/lib/catalog/variants";
+import { validateOrderInput, type OrderInput } from "@/lib/orders";
 
 function productInput(
   name: string,
@@ -168,5 +170,38 @@ describe("collection and product administration", () => {
     expect(created.stock).toBe(5);
     expect(created.variants).toHaveLength(2);
     expect(created.variants?.every((variant) => variant.id.startsWith("dgv-"))).toBe(true);
+  });
+
+  it("marks a collection out of stock without changing product stock and blocks checkout", async () => {
+    const catalog = getCatalog();
+    const collection = await catalog.createCollection({ name: "Seasonal Closed" });
+    const product = await catalog.createProduct(
+      productInput("Seasonal Closed Piece", collection.slug, { stock: 4 }),
+    );
+    expect(isProductAvailable(product)).toBe(true);
+
+    await catalog.updateCollection(collection.slug, { outOfStock: true });
+    const closed = await catalog.getProduct(product.slug);
+    expect(closed?.stock).toBe(4);
+    expect(isProductAvailable(closed!)).toBe(false);
+    const order: OrderInput = {
+      idempotencyKey: "collection-out-of-stock",
+      fullName: "Test Customer",
+      email: "customer@example.com",
+      phone: "+92 300 1234567",
+      address: "Test address, Karachi",
+      city: "Karachi",
+      paymentMethod: "bank",
+      items: [{ slug: product.slug, size: "M", color: "Black", qty: 1 }],
+      proof: new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], "proof.png", {
+        type: "image/png",
+      }),
+    };
+    expect(await validateOrderInput(order)).toContain("Not enough stock");
+
+    await catalog.updateCollection(collection.slug, { outOfStock: false });
+    const reopened = await catalog.getProduct(product.slug);
+    expect(reopened?.stock).toBe(4);
+    expect(isProductAvailable(reopened!)).toBe(true);
   });
 });

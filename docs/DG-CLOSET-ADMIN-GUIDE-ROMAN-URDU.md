@@ -23,6 +23,7 @@ Yeh guide DG Closet ki implemented admin workflow ke mutabiq hai. Is mein passwo
 9. Duplicate name ya slug aaye to existing collection check karein.
 10. **Edit** se naam, slug, description, cover image aur featured setting update karein.
 11. **Delete** sirf empty collection par kaam karega. Agar products assigned hain to pehle unki collection change karein.
+12. **Collection out of stock** checkbox on karne se us collection ke saare products unavailable ho jate hain. Unki stored stock values change nahi hoti. Off karne par existing stock dobara available ho jati hai.
 
 ## 3. Add New Product
 

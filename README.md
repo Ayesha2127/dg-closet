@@ -73,7 +73,9 @@ Admin modules include:
 - Store settings and notification status.
 
 Collections are created and edited from Admin → Collections. Products are
-assigned to existing collections from the Add/Edit Product form.
+assigned to existing collections from the Add/Edit Product form. Each collection
+also has an Out of Stock switch that blocks its products without changing their
+stored stock quantities.
 
 The current session policy remains 30-day idle and 90-day absolute. Session
 cookies are HTTP-only and SameSite=Lax, with Secure enabled in production.

@@ -31,6 +31,7 @@ export async function PATCH(request: Request, { params }: Params) {
     name?: unknown;
     slug?: unknown;
     homeFeatured?: unknown;
+    outOfStock?: unknown;
     description?: unknown;
     coverImage?: unknown;
     coverVideo?: unknown;
@@ -78,6 +79,7 @@ export async function PATCH(request: Request, { params }: Params) {
           ? body.coverVideo.trim() || null
           : undefined;
   const homeFeatured = typeof body.homeFeatured === "boolean" ? body.homeFeatured : undefined;
+  const outOfStock = typeof body.outOfStock === "boolean" ? body.outOfStock : undefined;
 
   const nextName = name ?? existing.name;
   const nextSlug =
@@ -90,6 +92,7 @@ export async function PATCH(request: Request, { params }: Params) {
       name: nextName,
       slug: nextSlug ?? "",
       homeFeatured,
+      outOfStock,
       description,
       coverImage,
       coverVideo,
@@ -109,6 +112,7 @@ export async function PATCH(request: Request, { params }: Params) {
       name: nextName,
       slug: nextSlug,
       homeFeatured,
+      outOfStock,
       description,
       coverImage,
       coverVideo,

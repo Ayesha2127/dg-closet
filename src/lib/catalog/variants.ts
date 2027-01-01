@@ -54,6 +54,7 @@ export function availableVariantStock(
   size: string,
   color: string,
 ): number {
+  if (product.collectionOutOfStock) return 0;
   if (product.inventoryMode === "variant") {
     const variant = findProductVariant(product, size, color);
     return typeof variant?.stock === "number" ? variant.stock : 0;
@@ -62,6 +63,7 @@ export function availableVariantStock(
 }
 
 export function totalAvailableStock(product: Product): number {
+  if (product.collectionOutOfStock) return 0;
   if (product.inventoryMode === "variant") {
     return productVariants(product).reduce(
       (sum, variant) => sum + (typeof variant.stock === "number" ? Math.max(0, variant.stock) : 0),
